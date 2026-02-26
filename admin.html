@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Control Center</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-page">
+    <div class="bg-overlay"></div>
+    <header class="topbar glass">
+      <h1>Admin Control Center</h1>
+      <a class="auth-pill" href="index.html">Back to Player Portal</a>
+    </header>
+
+    <section class="hero compact glass">
+      <div>
+        <p class="eyebrow">Operations Console</p>
+        <h2>Manage player balances, withdrawals, and role privileges.</h2>
+      </div>
+    </section>
+
+    <main class="layout admin-layout">
+      <section class="card glass">
+        <h2>Admin Login</h2>
+        <form id="adminLoginForm" class="stacked-form">
+          <label>Admin Email <input type="email" name="email" required /></label>
+          <label>Access Code <input type="password" name="password" required /></label>
+          <button type="submit">Unlock Admin Panel</button>
+        </form>
+      </section>
+
+      <section class="card glass" id="adminPanel" hidden>
+        <h2>User Account Management</h2>
+        <p>Modify balances, approve withdrawals, and grant additional privileges.</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Mech Arena ID</th>
+              <th>Currency</th>
+              <th>Balance</th>
+              <th>Role</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="card glass" id="adminLogs" hidden>
+        <h2>Admin Action Log</h2>
+        <ul id="logList" class="list"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
